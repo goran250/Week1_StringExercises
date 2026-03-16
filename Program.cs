@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Collections.Generic;
 
 namespace StringExercises
 {
@@ -169,17 +171,32 @@ namespace StringExercises
 
             // sort the array
 
+            CultureInfo currentCulture = System.Globalization.CultureInfo.CurrentCulture;
+            List<int> sortedList = new List<int>(3);
 
-
-            // if (String.Compare(strArray[0], "0", strArray[1], "0") > 0)
-            if (String.Compare(strArray[0], 0, strArray[1], 0) > 0)
+            int strLength;
+            if ((strArray[0].Length <= strArray[1].Length) && (strArray[0].Length <= strArray[2].Length))
             {
-                Console.WriteLine("strArray[0] är större än strArray[1]");
+                strLength = strArray[0].Length;
+            }
+            else if (strArray[1].Length <= strArray[2].Length)
+            {
+                strLength = strArray[1].Length;
             }
             else
             {
+                strLength = strArray[2].Length;
+            }
 
-                Console.WriteLine("strArray[0] är mindre än strArray[1]");
+            // Console.WriteLine("Shortest string is " + strLength + " characters long");
+
+            if (String.Compare(strArray[0], 0, strArray[1], 0, strLength) > 0)
+            {
+                Console.WriteLine("strArray[0] kommer före strArray[1] i alfabetet");
+            }
+            else
+            {
+                Console.WriteLine("strArray[0] kommer efter strArray[1] i alfabetet");
             }
         }
     }
